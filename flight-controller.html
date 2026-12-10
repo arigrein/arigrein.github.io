@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flight-controller timing | Ari Grein</title>
+    <meta name="description" content="How Ari Grein measured flight-controller timing on an NXP Cortex-M7 with GPIO markers, a Keysight oscilloscope, and Zephyr scheduling traces.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container study">
+        <nav aria-label="Portfolio"><a href="index.html">← Ari Grein’s portfolio</a></nav>
+        <header>
+            <p class="project-date">Purdue PURT-UAS · Drivers Team · Fall 2026</p>
+            <h1>Tracing flight-controller jitter from sensor to motor output</h1>
+            <p>Our autonomous drone racing team wanted to know how consistently CogniPilot sends motor commands. At about 1,600 updates per second, an average interval of 625&nbsp;µs can hide substantial differences between individual cycles.</p>
+        </header>
+        <section>
+            <h2>From the bench to the waveform</h2>
+            <p>I built a breakout cable for the NXP MR-VMU-Tropic (i.MX RT1064, Arm Cortex-M7), helped add GPIO markers to the firmware, and resolved build and flashing issues. On a Keysight MSO-X 3014A, I recorded a marker for IMU acquisition on one channel and the physical DShot600 motor signal on the other.</p>
+            <p>Timing individual edges on the scope could pair a marker with a bit inside a packet. We switched to continuous recordings and identified complete 16-bit packets from the raw waveform. That let us compare packet starts across successive cycles on one clock.</p>
+        </section>
+        <section>
+            <h2>Motor-output timing on the same board</h2>
+            <p>Both tests ran disarmed without a receiver. Each firmware ran at its native update rate. Jitter here is the sample standard deviation (SD) of the time between consecutive packet starts.</p>
+            <table>
+                <caption>Physical DShot600 output, motor 1</caption>
+                <thead><tr><th scope="col">Measurement</th><th scope="col">CogniPilot</th><th scope="col">Betaflight</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Output rate</th><td>1,599 Hz</td><td>6,395 Hz</td></tr>
+                    <tr><th scope="row">Complete packets</th><td>160</td><td>1,279</td></tr>
+                    <tr><th scope="row">Mean period</th><td>625.43 µs</td><td>156.37 µs</td></tr>
+                    <tr><th scope="row">Period SD</th><td>36.11 µs</td><td>0.60 µs</td></tr>
+                    <tr><th scope="row">SD / mean period</th><td>5.77%</td><td>0.38%</td></tr>
+                </tbody>
+            </table>
+            <p>Within the CogniPilot capture, the acquisition marker’s period SD was just 1.82&nbsp;µs. The average time from that marker’s rising edge to the first motor-output edge was 206.33&nbsp;µs, with an SD of 40.01&nbsp;µs. The changing delay between those signals gave us a specific stretch of firmware to investigate.</p>
+            <details><summary>Capture settings and comparison limits</summary>
+                <p>CogniPilot ran for 100 ms at 20 million samples/s, yielding 159 packet intervals. Betaflight ran for 200 ms at 10 million samples/s, yielding 1,278 intervals. The GPIO markers surround different operations in the two builds. The captures establish physical output cadence at the tested rates. Full control-loop execution with valid receiver input remains unverified.</p>
+            </details>
+        </section>
+        <section>
+            <h2>Following the timing variation into Zephyr</h2>
+            <p>I used a SEGGER J-Link debugger and SystemView to record 475,366 events over 24.34 seconds. Our team followed the ICM45686 sensor interrupt through SPI acquisition to the point where Zephyr marked the control thread ready and then resumed it.</p>
+            <figure class="profile">
+                <figcaption>Period standard deviation at three points in the trace</figcaption>
+                <div class="plot-row"><span>IMU interrupt</span><span class="track"><i style="width:6.69%"></i></span><b>2.34 µs</b></div>
+                <div class="plot-row"><span>Thread ready</span><span class="track"><i style="width:74.71%"></i></span><b>26.15 µs</b></div>
+                <div class="plot-row"><span>Thread running</span><span class="track"><i style="width:88.60%"></i></span><b>31.01 µs</b></div>
+            </figure>
+            <p>Across 15,942 matched cycles, much of the variation was already present when the thread became ready. That narrowed our next investigation to acquisition and completion handling. Trace overflows and instrumentation overhead limit how precisely we can assign a cause.</p>
+            <p>In a separate instrumented build, our team measured from driver request acceptance to just before publication of the successful RTIO completion. Across 535 valid measurements, the median was <strong>84.97 µs</strong> and the 95th percentile was <strong>117.10 µs</strong>.</p>
+        </section>
+        <section>
+            <h2>What I brought back to the team</h2>
+            <p>I led the hardware team’s presentation at Purdue’s undergraduate research conference and documented the bench results for the next round of testing. Our next experiment is to match the physical output rates, verify the normal control path with receiver input, and measure the acquisition-to-wakeup interval with lower-overhead instrumentation.</p>
+        </section>
+        <footer><a href="index.html">Return to portfolio</a> · <a href="mailto:aridgrein@gmail.com">Email Ari</a></footer>
+    </main>
+</body>
+</html>
