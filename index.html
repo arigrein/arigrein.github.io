@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ari Grein | Computer Engineering Portfolio</title>
-    <meta name="description" content="Portfolio of Ari Grein, Computer Engineering Student at Purdue University.">
+    <title>Ari Grein | Embedded Firmware Portfolio</title>
+    <meta name="description" content="Ari Grein’s embedded firmware portfolio. Explore flight-controller timing research at Purdue, bare-metal C projects, and hardware debugging experience.">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
         <header class="hero">
             <div class="hero-content">
                 <h1 class="name">Ari Grein</h1>
-                <p class="headline">Computer Engineering Student @ Purdue University</p>
+                <p class="headline">Embedded firmware &amp; real-time systems · Purdue University</p>
             </div>
             <div class="social-links">
                 <a href="https://github.com/arigrein" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -32,17 +32,24 @@
         </header>
 
         <main>
-            <section class="about section-block">
-                <h2 class="section-title">About</h2>
-                <p>
-                    I enjoy exploring the intersection of software and hardware, specifically focusing on bare-metal C firmware, embedded systems, and low-level peripheral integration. Passionate about aerospace technology and micro-architecture, my experience ranges from register-level C programming and autonomous drone systems to assistive mobile software and professional network infrastructure. I am driven to build resilient systems that make machines smarter, faster, and highly efficient.
-                    <br><br>
-                    <strong>Target Trajectory:</strong> Actively seeking undergraduate research opportunities, internships, and collaborative engineering projects focused on embedding fault-tolerant, low-level firmware systems within the defense and aerospace electronics industries. U.S. Citizen, eligible for security clearance.
-                </p>
+            <section class="intro section-block" aria-label="Profile">
+                <p>I’m a Purdue First-Year Engineering student pursuing computer engineering. I write embedded C and use oscilloscopes and RTOS traces to see how firmware behaves on hardware.</p>
+                <p class="next-role">Incoming Software Engineering Intern · BAE Systems · Summer 2027</p>
+            </section>
+
+            <section class="feature section-block" aria-labelledby="featured-title">
+                <p class="project-date">Purdue PURT-UAS Drivers Team · Fall 2026</p>
+                <h2 id="featured-title"><a href="flight-controller.html">Where does timing jitter enter a flight controller?</a></h2>
+                <p>I built a breakout cable, helped instrument the firmware, and captured the sensor and motor-output signals on the same oscilloscope. On CogniPilot, the sensor-acquisition marker repeated regularly, but the time between motor commands varied.</p>
+                <dl class="readings">
+                    <div><dt>Acquisition-marker period SD</dt><dd>1.82 µs</dd></div>
+                    <div><dt>Motor-command period SD</dt><dd>36.11 µs</dd></div>
+                </dl>
+                <a class="study-link" href="flight-controller.html">Read the flight-controller case study →</a>
             </section>
 
             <section class="skills section-block">
-                <h2 class="section-title">Technical Stack</h2>
+                <h2 class="section-title">Technical skills</h2>
                 <div class="skills-grid">
                     <div class="skill-category">
                         <h3>Languages</h3>
@@ -58,7 +65,7 @@
                         <h3>Embedded & Hardware</h3>
                         <div class="tags">
                             <span class="tag">Memory-Mapped I/O (MMIO)</span>
-                            <span class="tag">Register Control</span>
+                            <span class="tag">GPIO / SPI / UART</span>
                             <span class="tag">Raspberry Pi</span>
                             <span class="tag">Embedded Linux</span>
                             <span class="tag">Zephyr RTOS</span>
@@ -69,9 +76,10 @@
                         <h3>Frameworks & Tools</h3>
                         <div class="tags">
                             <span class="tag">OpenCV</span>
-                            <span class="tag">ROS 2 Concepts</span>
+                            <span class="tag">SEGGER J-Link / SystemView</span>
                             <span class="tag">Git / GitHub</span>
-                            <span class="tag">Linux CLI (Pop!_OS/Ubuntu)</span>
+                            <span class="tag">Keysight oscilloscope</span>
+                            <span class="tag">CMake / West / Kconfig</span>
                         </div>
                     </div>
                     <div class="skill-category">
@@ -87,48 +95,6 @@
                 </div>
             </section>
 
-            <section class="research section-block">
-                <h2 class="section-title">Research & Academic Commitments</h2>
-                <div class="experience-grid">
-                    <div class="exp-column" style="grid-column: 1 / -1;">
-                        <ul class="resume-list">
-                            <li>
-                                <strong>PURT-UAS Research Team</strong>
-                                <span>Vertically Integrated Projects (VIP) | Aug 2026 – Present</span>
-                                <p>Co-developing 500mm autonomous drones under Prof. James Goppert within the CogniPilot ecosystem on NXP i.MX RT1060 microcontrollers, focusing on low-level firmware and hardware performance. Core responsibilities include engineering C/C++ drivers for 2-wire Automotive Ethernet (100BASE-T1) to facilitate real-time avionics communication across ZROS (Zephyr RTOS + ROS 2), as well as profiling thread scheduling jitter, microsecond-level interrupt latencies, and bus throughput using physical oscilloscopes, logic analyzers, and QEMU/FastDyne SITL simulation environments.</p>
-                            </li>
-                            <li>
-                                <strong>Embedded Systems @ Purdue — Slayter HiL</strong>
-                                <span>Aug 2026 – Present</span>
-                                <p>Building a Hardware-in-the-Loop (HiL) testing platform for drones using Zephyr RTOS, ESP32, and embedded C/C++.</p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="hardware section-block">
-                <h2 class="section-title">Hardware & Optimization Environment</h2>
-                <div class="experience-grid">
-                    <div class="exp-column">
-                        <ul class="resume-list">
-                            <li>
-                                <strong>Local AI Development Host</strong>
-                                <p>Configured a local LLM infrastructure utilizing LM Studio, Ollama, and FastFlowLM to build integrated engineering coding workflows.</p>
-                            </li>
-                            <li>
-                                <strong>Silicon Architecture Optimization</strong>
-                                <p>Engineered workflows to maximize native NPU and iGPU capabilities for localized, low-latency machine learning tasks.</p>
-                            </li>
-                            <li>
-                                <strong>System Environment</strong>
-                                <p>Managed via Pop!_OS (Linux) with custom system maintenance, dual-boot configurations, and shell-based automation.</p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
             <section class="projects section-block">
                 <h2 class="section-title">Projects</h2>
                 <div class="projects-grid">
@@ -137,11 +103,11 @@
                         <div class="project-content">
                             <h3 class="project-title">
                                 <a href="https://github.com/arigrein/Summer_C_and_OpenCV_Cpp" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">
-                                    Bare-Metal C Firmware & Register Controller
+                                    Bare-Metal C Firmware & GPIO / SPI / UARTler
                                 </a>
                             </h3>
                             <span class="project-date">June – July 2026</span>
-                            <p class="project-desc">Engineered low-level C routines operating directly on hardware memory maps without an operating system or standard runtime overhead. Implemented direct register manipulation (MMIO), bitwise mask flags, UART communication, and custom interrupt service routines (ISRs) on an AVR microcontroller for zero-runtime-overhead execution.</p>
+                            <p class="project-desc">Wrote C for an AVR microcontroller, using bit masks to configure peripheral registers, communicate over UART, and handle interrupts.</p>
                             <div class="project-focus">
                                 <strong>Focus:</strong> C, MMIO, UART, AVR Microcontroller
                             </div>
@@ -206,14 +172,23 @@
                         <h3>Experience</h3>
                         <ul class="resume-list">
                             <li>
-                                <strong>IT & Professional Audio Intern</strong>
+                                <strong>Incoming Software Engineering Intern</strong>
+                                <span>BAE Systems · Nashua, NH · Summer 2027</span>
+                            </li>
+                            <li>
+                                <strong>Embedded Systems @ Purdue · Slayter HiL</strong>
+                                <span>Aug 2026 – Present</span>
+                                <p>Contribute to a hardware-in-the-loop test platform for drones using embedded C/C++.</p>
+                            </li>
+                            <li>
+                                <strong>IT &amp; Professional Audio Intern</strong>
                                 <span>Congregation Beth Shalom, Naperville, IL | Apr 2025 – Present</span>
                                 <p>Engineer building-wide IP network infrastructure, route low-latency real-time Dante audio protocols, manage RF spectrums (Shure WWB7), and configure Biamp Nexia DSP for live audio production.</p>
                             </li>
                             <li>
                                 <strong>IT Help Desk & Infrastructure Intern</strong>
                                 <span>CUSD 200, Wheaton, IL | Jun 2025 – Aug 2025</span>
-                                <p>Imaged, deployed, and maintained hardware infrastructure across district facilities; resolved technical tickets district-wide.</p>
+                                <p>Selected as one of two district student interns. Imaged devices, installed wireless access points, repaired equipment, and ran network cabling across schools.</p>
                             </li>
                             <li>
                                 <strong>Cybersecurity Attendee</strong>
@@ -228,7 +203,7 @@
                         <ul class="resume-list">
                             <li>
                                 <strong>Purdue University, West Lafayette, IN</strong>
-                                <span>B.S. Computer Engineering | Expected May 2030</span>
+                                <span>First-Year Engineering · John Martinson Honors College · Expected May 2030</span>
                                 <p>Relevant Coursework: CS159 (C Programming), ENGR133 (MS Excel, Python, MATLAB, Team Skills).</p>
                             </li>
                             <li>
